@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Demo data lives in the browser only: `src/lib/reop-store.ts` (a `useSyncExternalStore` store over localStorage, seed as the server snapshot). No backend, sign-in or server functions for app data. Why: the prototype must demo every role with one click and reset cleanly.
+- Business rules (post, approve, reject, verify, what is published, the XML feed, JSON-LD) are pure functions in `src/lib/reop-data.ts`, tested in `src/test/reop-rules.test.ts`; routes call them through `reopActions`. Why: every view must agree on what "published" means.
+- Dates shown to users go through `formatDate` (fixed UTC). Why: locale formatting differs between server and browser and breaks hydration.
+- Directory filters live in the URL search of `/`. Why: filtered views stay shareable.
